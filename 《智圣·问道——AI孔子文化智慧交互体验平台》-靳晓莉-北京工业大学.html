@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>智圣·问道——AI孔子文化智慧交互体验平台</title>
+<style>
+body{
+margin:0;
+font-family:"Microsoft YaHei";
+background:#f4ead5;
+color:#3b2a16;
+}
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+h1{
+font-size:42px;
+margin-top:40px;
+}
+.card{
+background:#fffdf5;
+padding:30px;
+margin:30px 0;
+border-radius:20px;
+box-shadow:0 10px 30px #aaa;
+}
+button{
+background:#8b0000;
+color:white;
+border:0;
+padding:12px 25px;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+}
+input{
+padding:12px;
+width:70%;
+border-radius:20px;
+border:1px solid #aaa;
+}
+.option{
+background:#eee;
+padding:15px;
+margin:15px;
+border-radius:15px;
+cursor:pointer;
+}
+.option:hover{
+background:#ead6a8;
+}
+.hidden{display:none;}
+#score{font-size:30px;color:#8b0000;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>智圣·问道</h1>
+<p>AI孔子文化智慧交互体验平台</p>
+
+<div class="card">
+<h2>👨‍🏫 AI孔子智慧问答</h2>
+<input id="question" placeholder="请输入你的问题">
+<button onclick="askAI()">向孔子请教</button>
+<p id="answer">等待你的提问……</p>
+</div>
+
+<div class="card">
+<h2>智慧闯关</h2>
+<p>智慧值：<span id="score">0</span></p>
+<button onclick="startGame()">开始问道</button>
+
+<div id="game" class="hidden">
+<h3 id="title"></h3>
+<div id="options"></div>
+</div>
+</div>
+
+<div class="card hidden" id="result">
+<h2>你的孔子智慧人格</h2>
+<h3 id="personality"></h3>
+</div>
+
+</div>
+
+<script>
+function askAI(){
+let q=document.getElementById("question").value;
+let a="孔子曰：三人行，必有我师焉。保持开放之心，皆可获得智慧。";
+if(q.includes("学习"))
+a="孔子曰：学而时习之，不亦说乎？学习贵在坚持。";
+if(q.includes("做人"))
+a="孔子曰：仁者爱人。做人应心存善意，尊重他人。";
+document.getElementById("answer").innerHTML=a;
+}
+
+let score=0,index=0;
+
+let qs=[
+["仁：朋友遇到困难，你应该？",["主动帮助朋友",10],["假装不知道",0]],
+["礼：与别人交流应该？",["尊重礼貌",10],["随意打断",0]],
+["智：孔子的核心思想之一是？",["仁",10],["财富",0]]
+];
+
+function startGame(){
+index=0;
+document.getElementById("game").classList.remove("hidden");
+show();
+}
+
+function show(){
+let q=qs[index];
+document.getElementById("title").innerHTML=q[0];
+let h="";
+for(let i=1;i<q.length;i++){
+h+=`<div class="option" onclick="choose(${q[i][1]})">${q[i][0]}</div>`;
+}
+document.getElementById("options").innerHTML=h;
+}
+
+function choose(v){
+score+=v;
+document.getElementById("score").innerHTML=score;
+index++;
+if(index<qs.length) show();
+else{
+document.getElementById("game").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("personality").innerHTML=
+score>=20?"仁德君子：你具有仁爱与智慧":"问道少年：继续学习，智慧会成长";
+}
+}
+</script>
+</body>
+</html>
